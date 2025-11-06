@@ -1,4 +1,5 @@
-﻿using MyTrainings.Data;
+﻿using Microsoft.EntityFrameworkCore;
+using MyTrainings.Data;
 
 namespace MyTrainings;
 
@@ -18,8 +19,17 @@ public partial class App : Application
     {
         base.OnStart();
         
-        // Initialize database
+        // Initialize database with fallback
         using var context = new TrainingContext();
-        await context.Database.EnsureCreatedAsync();
+        try
+        {
+            // Try migrations first (preserves data)
+            await context.Database.MigrateAsync();
+        }
+        catch
+        {
+            // Fallback to simple creation if no migrations
+            await context.Database.EnsureCreatedAsync();
+        }
     }
 }
