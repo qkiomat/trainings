@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MyTrainings.ViewModels"
+             xmlns:models="clr-namespace:MyTrainings.Models"
+             x:Class="MyTrainings.Views.WorkoutDetailPage"
+             x:DataType="vm:WorkoutDetailViewModel"
+             Title="{Binding Title}">
+
+    <ScrollView>
+        <StackLayout Padding="20" Spacing="15">
+            <Entry Placeholder="Назва тренування" Text="{Binding Name}" />
+            <DatePicker Date="{Binding Date}" />
+            <Editor Placeholder="Нотатки" Text="{Binding Notes}" HeightRequest="100" />
+            
+            <StackLayout Orientation="Horizontal" Spacing="10">
+                <Label Text="Вправи:" FontSize="18" FontAttributes="Bold" VerticalOptions="Center" />
+                <Button Text="Додати вправу" 
+                        Command="{Binding AddExerciseFromSelectionCommand}"
+                        BackgroundColor="Orange"
+                        TextColor="White"
+                        FontSize="14" />
+            </StackLayout>
+            
+            <ListView ItemsSource="{Binding WorkoutExercises}" HasUnevenRows="True">
+                <ListView.ItemTemplate>
+                    <DataTemplate x:DataType="models:WorkoutExercise">
+                        <ViewCell>
+                            <SwipeView>
+                                <SwipeView.LeftItems>
+                                    <SwipeItems>
+                                        <SwipeItem Text="Дублювати"
+                                                   BackgroundColor="Blue"
+                                                   Command="{Binding Source={RelativeSource AncestorType={x:Type vm:WorkoutDetailViewModel}}, Path=DuplicateExerciseCommand}"
+                                                   CommandParameter="{Binding .}" />
+                                    </SwipeItems>
+                                </SwipeView.LeftItems>
+                                
+                                <SwipeView.RightItems>
+                                    <SwipeItems>
+                                        <SwipeItem Text="Видалити"
+                                                   BackgroundColor="Red"
+                                                   Command="{Binding Source={RelativeSource AncestorType={x:Type vm:WorkoutDetailViewModel}}, Path=RemoveExerciseCommand}"
+                                                   CommandParameter="{Binding .}" />
+                                    </SwipeItems>
+                                </SwipeView.RightItems>
+                                
+                                <Grid Padding="15" BackgroundColor="White" Margin="0,2">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    
+                                    <Label Grid.Row="0" Text="{Binding Exercise.Name}" FontAttributes="Bold" FontSize="16" />
+                                    
+                                    <StackLayout Grid.Row="1" Orientation="Horizontal" Spacing="15">
+                                        <StackLayout Orientation="Horizontal" Spacing="5">
+                                            <Label Text="Підходи:" VerticalOptions="Center" />
+                                            <Entry Text="{Binding Sets}" WidthRequest="50" Keyboard="Numeric" />
+                                        </StackLayout>
+                                        <StackLayout Orientation="Horizontal" Spacing="5">
+                                            <Label Text="Повтори:" VerticalOptions="Center" />
+                                            <Entry Text="{Binding Reps}" WidthRequest="50" Keyboard="Numeric" />
+                                        </StackLayout>
+                                        <StackLayout Orientation="Horizontal" Spacing="5">
+                                            <Label Text="Вага (кг):" VerticalOptions="Center" />
+                                            <Entry Text="{Binding Weight}" WidthRequest="70" Keyboard="Numeric" />
+                                        </StackLayout>
+                                    </StackLayout>
+                                </Grid>
+                            </SwipeView>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+            
+            <Button Text="Зберегти тренування" 
+                    Command="{Binding SaveWorkoutCommand}"
+                    BackgroundColor="Green"
+                    TextColor="White"
+                    FontSize="16"
+                    Margin="0,20,0,0" />
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

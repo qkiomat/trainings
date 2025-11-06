@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MyTrainings.ViewModels"
+             x:Class="MyTrainings.Views.ExerciseDetailPage"
+             x:DataType="vm:ExerciseDetailViewModel"
+             Title="{Binding Title}">
+
+    <ScrollView>
+        <StackLayout Padding="20" Spacing="15">
+            <Entry Placeholder="Назва вправи" Text="{Binding Name}" />
+            <Entry Placeholder="Група м'язів" Text="{Binding MuscleGroup}" />
+            <Editor Placeholder="Опис вправи" Text="{Binding Description}" HeightRequest="150" />
+            
+            <Button Text="Зберегти" 
+                    Command="{Binding SaveExerciseCommand}"
+                    BackgroundColor="Green"
+                    TextColor="White" />
+        </StackLayout>
+    </ScrollView>
+</ContentPage>
